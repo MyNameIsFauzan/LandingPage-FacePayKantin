@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FacePay Kantin | Bayar Makanan Cukup Dengan Wajah</title>
+  <!-- Tailwind + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Scroll -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .card-hover {
+      transition: all 0.25s ease-in-out;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+    }
+    .btn-primary-custom {
+      transition: all 0.2s ease;
+    }
+    .btn-primary-custom:active {
+      transform: scale(0.97);
+    }
+    html {
+      scroll-padding-top: 80px;
+    }
+    .btn-clicked {
+      background-color: #1e293b !important;
+      border-color: #1e293b !important;
+      color: white !important;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+    /* animasi scanning effect */
+    @keyframes scanPulse {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); opacity: 0.9; }
+      70% { box-shadow: 0 0 0 12px rgba(79, 70, 229, 0); opacity: 1; }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); opacity: 0.9; }
+    }
+    .scan-animation {
+      animation: scanPulse 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="gradient-bg text-gray-800">
+
+  <!-- ===================== HEADER (warna sama dengan footer: bg-gray-900) ===================== -->
+  <nav class="sticky top-0 z-50 bg-gray-900 text-white shadow-lg transition-all duration-300">
+    <div class="container mx-auto px-5 md:px-8 py-3 flex justify-between items-center">
+      <!-- Logo: wajah + ikon scan -->
+      <div class="flex items-center space-x-2">
+        <div class="relative">
+          <i class="fas fa-face-smile text-2xl text-indigo-300"></i>
+          <i class="fas fa-camera absolute -top-1 -right-3 text-xs text-cyan-300 bg-gray-800 rounded-full p-0.5"></i>
+        </div>
+        <span class="font-bold text-xl tracking-tight text-white">FacePay Kantin</span>
+      </div>
+      
+      <!-- Desktop navbar -->
+      <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <a href="#home" class="hover:text-indigo-300 transition">Home</a>
+        <a href="#cara-kerja" class="hover:text-indigo-300 transition">Cara Kerja</a>
+        <a href="#fitur" class="hover:text-indigo-300 transition">Fitur</a>
+        <a href="#keamanan" class="hover:text-indigo-300 transition">Keamanan</a>
+        <a href="#faq" class="hover:text-indigo-300 transition">FAQ</a>
+      </div>
+      
+      <!-- Hamburger untuk mobile -->
+      <div class="md:hidden">
+        <button id="menu-btn" class="text-white focus:outline-none text-2xl">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 px-5 pb-4 pt-2 flex flex-col space-y-3 text-sm font-medium border-t border-gray-700">
+      <a href="#home" class="hover:text-indigo-300 py-1">Home</a>
+      <a href="#cara-kerja" class="hover:text-indigo-300 py-1">Cara Kerja</a>
+      <a href="#fitur" class="hover:text-indigo-300 py-1">Fitur</a>
+      <a href="#keamanan" class="hover:text-indigo-300 py-1">Keamanan</a>
+      <a href="#faq" class="hover:text-indigo-300 py-1">FAQ</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="home" class="pt-12 pb-16 md:pt-20 md:pb-24 px-5 md:px-8">
+      <div class="container mx-auto">
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+          <!-- Kiri: Headline + CTA -->
+          <div class="flex-1" data-aos="fade-right">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-gray-900">
+              Bayar Makanan <br> Cukup Dengan <span class="text-indigo-800">Wajah Anda.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mt-6 leading-relaxed">
+              FacePay Kantin menghadirkan sistem pembayaran berbasis face recognition untuk transaksi kantin kampus yang cepat, bebas drama susah sinyal, dan gak perlu ribet cari uang kembalian.
+            </p>
+            <div class="flex flex-wrap gap-4 mt-8">
+              <a href="#demo" id="btn-demo" class="bg-indigo-800 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-full font-semibold shadow transition btn-primary-custom inline-flex items-center gap-2"><i class="fas fa-calendar-check"></i> Ajukan Demo ke Kampusmu</a>
+              <a href="#" id="btn-daftar" class="border border-indigo-500 text-indigo-800 hover:bg-indigo-50 px-5 py-2.5 rounded-full font-semibold transition btn-primary-custom inline-flex items-center gap-2"><i class="fas fa-user-plus"></i> Daftar Akun</a>
+              <a href="#cara-kerja" id="btn-lihat" class="border border-gray-400 text-gray-700 hover:bg-gray-100 px-5 py-2.5 rounded-full font-semibold transition btn-primary-custom inline-flex items-center gap-2"><i class="fas fa-play-circle"></i> Lihat Cara Kerja</a>
+            </div>
+          </div>
+          
+          <!-- Kanan: Visual Hero DUA KARTU: (1) Sedang Scan Wajah + (2) Scan Berhasil -->
+          <div class="flex-1 flex flex-col sm:flex-row gap-5" data-aos="fade-left">
+            <!-- Kartu 1: Sedang Scan Wajah (gambar kedua: instruksi scan) -->
+            <div class="bg-white rounded-2xl p-5 shadow-xl border border-gray-200 flex-1 transition-all hover:shadow-2xl">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                  <span class="text-sm font-medium text-gray-700">Sedang Scan Wajah</span>
+                </div>
+                <i class="fas fa-camera text-indigo-500 text-lg"></i>
+              </div>
+              <!-- visual scanning -->
+              <div class="relative bg-gradient-to-br from-slate-800 to-slate-700 rounded-xl p-4 mt-2 flex flex-col items-center justify-center scan-animation">
+                <div class="relative">
+                  <div class="w-20 h-20 rounded-full bg-indigo-400/20 flex items-center justify-center border-2 border-indigo-300">
+                    <i class="fas fa-user-circle text-5xl text-indigo-200"></i>
+                  </div>
+                  <div class="absolute -bottom-1 -right-1 bg-green-500 rounded-full p-1 text-[10px]"><i class="fas fa-check-circle text-white"></i></div>
+                </div>
+                <div class="mt-3 flex gap-1 text-xs text-indigo-100 font-mono">
+                  <span class="w-1 h-1 bg-green-300 rounded-full animate-ping"></span>
+                  <span>Mengenali wajah ...</span>
+                </div>
+              </div>
+              <!-- Instruksi scan seperti gambar: 2 langkah -->
+              <div class="mt-4 text-xs space-y-2 bg-gray-50 p-3 rounded-lg">
+                <p class="font-semibold text-gray-800 flex items-center gap-1"><i class="fas fa-list-check text-indigo-600"></i> Instruksi Singkat:</p>
+                <p class="text-gray-600">1. Hadapkan wajah ke kamera dan pastikan wajah terlihat jelas.</p>
+                <p class="text-gray-600">2. Pastikan pencahayaan cukup dan wajah tidak tertutup.</p>
+              </div>
+              <p class="text-xs text-center text-gray-400 mt-3"><i class="fas fa-shield-alt"></i> Liveness detection aktif</p>
+            </div>
+
+            <!-- Kartu 2: Scan Berhasil + Pembayaran Berhasil (gambar pertama) -->
+            <div class="bg-white rounded-2xl p-5 shadow-xl border border-green-100 flex-1 transition-all hover:shadow-2xl">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                  <span class="font-bold text-green-700">Scan Berhasil !</span>
+                </div>
+                <i class="fas fa-id-card text-gray-400"></i>
+              </div>
+              <p class="text-gray-700 text-sm mt-1">Pembayaran berhasil. Silakan lihat bukti transaksi Anda.</p>
+              <div class="mt-2 flex justify-end">
+                <button class="text-indigo-600 text-sm font-medium flex items-center gap-1 hover:underline"><i class="fas fa-eye"></i> Lihat</button>
+              </div>
+              <!-- ringkasan kecil -->
+              <div class="border-t mt-3 pt-3">
+                <div class="flex justify-between text-xs">
+                  <span class="font-semibold">Total:</span>
+                  <span>Rp 15.000</span>
+                </div>
+                <div class="flex justify-between text-xs mt-1">
+                  <span class="font-semibold">Referensi:</span>
+                  <span>MHS-12345678-0001</span>
+                </div>
+                <div class="flex justify-between text-xs mt-1">
+                  <span class="font-semibold">Sumber:</span>
+                  <span>Ismail A.</span>
+                </div>
+                <div class="flex justify-between text-xs mt-1">
+                  <span class="font-semibold">Tujuan:</span>
+                  <span>Warung Sempurna</span>
+                </div>
+              </div>
+              <div class="flex gap-2 justify-end mt-3">
+                <button class="text-xs bg-gray-100 px-3 py-1 rounded-full">Selesai</button>
+                <button class="text-xs bg-gray-100 px-3 py-1 rounded-full"><i class="fas fa-share-alt"></i> Bagikan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROBLEM SECTION ===================== -->
+    <section class="py-16 bg-white/70">
+      <div class="container mx-auto px-5 md:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mt-2">Sering Mengalami Kejadian Ini di Kantin Kampus?</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8" data-aos="fade-up">
+          <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-orange-400 card-hover">
+            <div class="text-5xl mb-4"><i class="fas fa-hourglass-half text-orange-500"></i></div>
+            <h3 class="font-bold text-xl">Antrean Panjang</h3>
+            <p class="text-gray-600 mt-2">"Lagi buru-buru mau ngejar kelas setelah istirahat, tapi terjebak antrean panjang di kantin kampus? Makanan keburu dingin dan perut makin keroncongan."</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-yellow-500 card-hover">
+            <div class="text-5xl mb-4"><i class="fas fa-wifi text-yellow-600"></i></div>
+            <h3 class="font-bold text-xl">QRIS Lambat</h3>
+            <p class="text-gray-600 mt-2">"Pas udah sampai depan kasir, giliran mau bayar pakai QRIS malah loading terus gara-gara sinyal internet mendadak lemot. Bikin orang di belakang jadi jengkel menyilangkan tangan di dada!"</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-amber-600 card-hover">
+            <div class="text-5xl mb-4"><i class="fas fa-coins text-amber-700"></i></div>
+            <h3 class="font-bold text-xl">Repot Kembalian</h3>
+            <p class="text-gray-600 mt-2">"Mau bayar tunai pun repot karena kasir sering 'kak, ada uang kembalian kecil?' Bikin waktu istirahat berhargamu habis sia-sia."</p>
+          </div>
+        </div>
+        <div class="text-center mt-12 text-red-700 font-semibold text-lg italic bg-white/40 py-3 rounded-full max-w-lg mx-auto">
+          <i class="fas fa-exclamation-triangle"></i> Kalau terus-terusan begini, bisa-bisa kamu telat masuk kelas dosen killer!
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOLUTION SECTION ===================== -->
+    <section class="py-16 px-5 md:px-8">
+      <div class="container mx-auto max-w-4xl text-center" data-aos="zoom-in">
+        <p class="text-indigo-700 font-semibold text-lg">Perkenalkan: FacePay Kantin – Tinggal Tatap, Langsung Bayar!</p>
+        <div class="bg-white/80 p-8 rounded-3xl shadow-md mt-4">
+          <p class="text-gray-700 text-lg leading-relaxed">Tenang, gak perlu stres lagi! Sekarang telah hadir FacePay Kantin, sistem pembayaran digital masa depan berbasis pengenalan wajah (face recognition). Gak perlu repot buka HP, gak perlu kuota internet, bahkan gak usah bawa dompet. Cukup datang ke kasir kantin, wajahmu menghadap kamera merchant, dan saldo internalmu otomatis terpotong dalam hitungan detik! Transaksi super cepat, anti-ribet, dan bebas antre lama.</p>
+          <div class="mt-6 flex flex-wrap justify-center gap-4">
+            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"><i class="fas fa-bolt"></i> 0.5 detik</span>
+            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm"><i class="fas fa-mobile-alt"></i> Tanpa HP</span>
+            <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm"><i class="fas fa-face-smile"></i> face recognition</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURE SECTION ===================== -->
+    <section id="fitur" class="py-16 bg-white/40 px-5 md:px-8">
+      <div class="container mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold">Fitur Unggulan</h2>
+          <p class="text-gray-500 mt-2">Mahasiswa, Merchant, dan Admin kampus terintegrasi</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8" data-aos="fade-up">
+          <div class="bg-white p-6 rounded-2xl shadow-md card-hover">
+            <i class="fas fa-user-graduate text-4xl text-indigo-700 mb-3"></i>
+            <h3 class="text-xl font-bold">Mahasiswa</h3>
+            <ul class="mt-3 space-y-2 text-gray-600 text-sm">
+              <li><i class="fas fa-check-circle text-green-500 w-5"></i> Saldo digital & top-up via QRIS/admin</li>
+              <li><i class="fas fa-history"></i> Riwayat transaksi lengkap</li>
+              <li><i class="fas fa-chart-line"></i> Aktivitas akun & notifikasi</li>
+              <li><i class="fas fa-mobile-alt"></i> Mobile app </li>
+            </ul>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-md card-hover">
+            <i class="fas fa-store text-4xl text-amber-700 mb-3"></i>
+            <h3 class="text-xl font-bold">Merchant</h3>
+            <ul class="mt-3 space-y-2 text-gray-600 text-sm">
+              <li><i class="fas fa-chart-simple"></i> <i class="fas fa-chart-line text-xs"></i> Dashboard pemasukan realtime </li>
+              <li><i class="fas fa-hand-holding-usd"></i> Pencairan dana </li>
+              <li><i class="fas fa-receipt"></i> Riwayat transaksi & menu pembayaran</li>
+              <li><i class="fas fa-mobile-alt"></i> Mobile app </li>
+            </ul>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-md card-hover">
+            <i class="fas fa-user-shield text-4xl text-slate-800 mb-3"></i>
+            <h3 class="text-xl font-bold">Admin</h3>
+            <ul class="mt-3 space-y-2 text-gray-600 text-sm">
+              <li><i class="fas fa-id-card"></i> Verifikasi akun & scan wajah terpusat</li>
+              <li><i class="fas fa-chart-line"></i> Monitoring top-up & pencairan</li>
+              <li><i class="fas fa-building"></i> Manajemen merchant & mahasiswa</li>
+              <li><i class="fas fa-tachometer-alt"></i> Dashboard Website </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BENEFITS SECTION (dengan headline) ===================== -->
+    <section class="py-16 px-5 md:px-8">
+      <div class="container mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold">Manfaat untuk Setiap Pihak</h2>
+          <p class="text-gray-500 mt-1">Keunggulan operasional bagi seluruh ekosistem kampus</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 text-center" data-aos="flip-up">
+          <div class="bg-indigo-50 p-6 rounded-2xl">
+            <i class="fas fa-university text-4xl text-indigo-800"></i>
+            <h4 class="text-xl font-bold mt-3">Manfaat untuk Kampus</h4>
+            <p class="text-gray-600 mt-2">Efisiensi operasional & cashless, digitalisasi transaksi, laporan realtime, image modern.</p>
+          </div>
+          <div class="bg-emerald-50 p-6 rounded-2xl">
+            <i class="fas fa-utensils text-4xl text-emerald-700"></i>
+            <h4 class="text-xl font-bold mt-3">Manfaat untuk Merchant</h4>
+            <p class="text-gray-600 mt-2">Transaksi lebih cepat, tanpa antre fisik, manajemen pendapatan, kurangi risiko uang palsu.</p>
+          </div>
+          <div class="bg-amber-50 p-6 rounded-2xl">
+            <i class="fas fa-graduation-cap text-4xl text-amber-700"></i>
+            <h4 class="text-xl font-bold mt-3">Manfaat untuk Mahasiswa</h4>
+            <p class="text-gray-600 mt-2">Hemat waktu, praktis, tidak perlu dompet/HP, riwayat transaksi jelas, top-up mudah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECURITY SECTION ===================== -->
+    <section id="keamanan" class="py-16 bg-slate-50 px-5 md:px-8">
+      <div class="container mx-auto">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold">Keamanan Biometrik Tanpa Ragu</h2>
+          <p class="text-gray-500">Privasi Anda adalah prioritas utama</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8" data-aos="fade-up">
+          <div class="bg-white p-6 rounded-xl shadow flex items-start gap-4">
+            <i class="fas fa-fingerprint text-4xl text-indigo-600"></i>
+            <div><h4 class="font-bold">Enkripsi Face Embedding</h4><p class="text-sm text-gray-600">Kami tidak menyimpan foto wajah, melainkan kode numerik acak face embedding dengan enkripsi JWT.</p></div>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow flex items-start gap-4">
+            <i class="fas fa-database text-4xl text-indigo-600"></i>
+            <div><h4 class="font-bold">Data Terisolasi</h4><p class="text-sm text-gray-600">Database terpisah & tidak dibagikan ke pihak ketiga. Hanya untuk autentikasi pembayaran.</p></div>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow flex items-start gap-4">
+            <i class="fas fa-user-lock text-4xl text-indigo-600"></i>
+            <div><h4 class="font-bold">Izin Pengguna & Liveness</h4><p class="text-sm text-gray-600">Dengan teknologi anti-spoofing memastikan hanya pengguna asli yang dapat melakukan transaksi.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CARA KERJA ===================== -->
+    <section id="cara-kerja" class="py-16 bg-white px-5 md:px-8">
+      <div class="container mx-auto">
+        <div class="text-center mb-12"><h2 class="text-3xl font-bold">Cara Kerja untuk Mahasiswa</h2></div>
+        <div class="flex flex-col md:flex-row justify-center gap-8 items-stretch">
+          <div class="bg-gray-50 p-7 rounded-2xl flex-1 text-center shadow-sm"><div class="bg-indigo-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-indigo-800">1</div><h4 class="font-bold text-xl">Daftar Akun</h4><p>Mahasiswa registrasi & scan wajah di admin kampus atau mandiri via aplikasi.</p></div>
+          <div class="bg-gray-50 p-7 rounded-2xl flex-1 text-center shadow-sm"><div class="bg-indigo-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-indigo-800">2</div><h4 class="font-bold text-xl">Isi Saldo</h4><p>Top-up via QRIS (Mobile banking) atau datang ke admin kampus.</p></div>
+          <div class="bg-gray-50 p-7 rounded-2xl flex-1 text-center shadow-sm"><div class="bg-indigo-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-indigo-800">3</div><h4 class="font-bold text-xl">Bayar Dengan Wajah</h4><p>Datang ke kasir → scan wajah → pembayaran selesai otomatis dalam hitungan detik.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="py-16 bg-gray-50 px-5 md:px-8">
+      <div class="container mx-auto max-w-4xl">
+        <h2 class="text-3xl font-bold text-center mb-10">Pertanyaan Umum (FAQ)</h2>
+        <div class="space-y-5" data-aos="fade-right">
+          <div class="bg-white p-5 rounded-xl shadow-sm"><p class="font-semibold">❓ Apakah data wajah saya aman dan tidak disalahgunakan?</p><p class="text-gray-600 mt-1">Sangat aman. Sistem kami tidak menyimpan foto wajah Anda, melainkan mengubahnya menjadi kode numerik (face embedding) acak yang dilindungi enkripsi JWT.</p></div>
+          <div class="bg-white p-5 rounded-xl shadow-sm"><p class="font-semibold">❓ Apakah perlu menggunakan internet?</p><p class="text-gray-600 mt-1">Tidak, mahasiswa hanya menghadap perangkat yang digunakan merchant. Merchant perlu internet untuk memasukkan menu, pembayaran, menerima riwayat transaksi.</p></div>
+          <div class="bg-white p-5 rounded-xl shadow-sm"><p class="font-semibold">❓ Di mana saya bisa mendaftar dan melakukan isi saldo?</p><p class="text-gray-600 mt-1">Mahasiswa bisa menggunakan NIM dan password yang diberikan kampus, kemudian melakukan scan wajah mandiri atau datang ke admin. Pengisian saldo bisa dilakukan secara mandiri atau datang ke admin.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DEMO ===================== -->
+    <section id="demo" class="py-20 bg-indigo-900 text-white text-center px-5">
+      <div class="container mx-auto" data-aos="zoom-in">
+        <h2 class="text-3xl md:text-5xl font-bold">Siap Transformasi Kantin Kampusmu?</h2>
+        <p class="text-indigo-100 text-lg mt-4 max-w-2xl mx-auto">Jadwalkan demo gratis dan lihat bagaimana FacePay Kantin bisa diimplementasikan di Kampus Anda</p>
+        <div class="mt-8"><a href="#" class="inline-block bg-white text-indigo-900 px-8 py-3 rounded-full font-bold text-lg shadow-lg hover:bg-gray-100 transition">🎓 Ajukan Demo Kampus Gratis →</a></div>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER (logo ikuti header) ===================== -->
+    <footer class="bg-gray-900 text-gray-300 py-10 px-5">
+      <div class="container mx-auto grid md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center space-x-2">
+            <div class="relative">
+              <i class="fas fa-face-smile text-2xl text-indigo-300"></i>
+              <i class="fas fa-camera absolute -top-1 -right-3 text-xs text-cyan-300 bg-gray-800 rounded-full p-0.5"></i>
+            </div>
+            <span class="font-bold text-white text-xl">FacePay Kantin</span>
+          </div>
+          <p class="text-sm mt-2">Sistem pembayaran biometrik untuk kantin kampus di seluruh Indonesia.</p>
+        </div>
+        <div class="flex gap-8 justify-center md:justify-end">
+          <div><h5 class="font-semibold text-white">Tentang</h5><ul class="text-sm space-y-1 mt-2"><li>Cara Kerja</li><li>Keamanan</li><li>Blog</li></ul></div>
+          <div><h5 class="font-semibold text-white">Bantuan</h5><ul class="text-sm space-y-1 mt-2"><li>Pusat Bantuan</li><li>Hubungi Kami</li><li>Syarat & Ketentuan</li></ul></div>
+        </div>
+        <div class="text-sm text-right md:text-left"><i class="fab fa-instagram"></i> <i class="fab fa-linkedin ml-3"></i> <i class="fab fa-twitter ml-3"></i><p class="mt-4">© 2025 FacePay Kantin – Bayar cepat dengan wajah</p></div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 60 });
+    
+    // Hamburger menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if(menuBtn) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+    
+    // Tombol efek klik
+    const btns = document.querySelectorAll('#btn-demo, #btn-daftar, #btn-lihat');
+    btns.forEach(btn => {
+      btn.addEventListener('mousedown', () => btn.classList.add('btn-clicked'));
+      btn.addEventListener('mouseup', () => setTimeout(() => btn.classList.remove('btn-clicked'), 120));
+      btn.addEventListener('mouseleave', () => btn.classList.remove('btn-clicked'));
+    });
+    
+    // Smooth scroll & close mobile menu
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if(href === "#" || href === "") return;
+        const target = document.querySelector(href);
+        if(target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if(mobileMenu && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
